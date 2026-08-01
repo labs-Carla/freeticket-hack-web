@@ -1,0 +1,15 @@
+.notice {
+  border: 1px dashed var(--color-border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-surface);
+}
+
+.notice p {
+  margin-top: var(--space-1);
+}
+
+.notice p:first-of-type {
+  margin-top: 0;
+}

@@ -1,0 +1,111 @@
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sectionLabel {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-1);
+}
+
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+@media (max-width: 1023px) {
+  .kpiRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .kpiRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.eventListSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-hairline);
+  background: var(--color-bg-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+}
+
+.table th {
+  text-align: left;
+  padding: var(--space-2) var(--space-2);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--color-border-hairline);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border-hairline);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: var(--color-bg-page);
+}
+
+.eventName {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.eventMeta {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}
+
+.gap {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-half);
+  font-variant-numeric: tabular-nums;
+}
+
+.gapArrow {
+  color: var(--color-text-muted);
+}
+
+.gapExpected {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.flagCell {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+}

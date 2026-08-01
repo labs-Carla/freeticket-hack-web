@@ -1,0 +1,23 @@
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-half);
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.dotFilled {
+  color: var(--dot-color, var(--color-primary));
+}
+
+.dotEmpty {
+  color: var(--color-border-hairline);
+}

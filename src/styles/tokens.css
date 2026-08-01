@@ -1,0 +1,119 @@
+/**
+ * Design tokens — implements docs/DESIGN_SYSTEM.md.
+ *
+ * Every color, spacing, type, radius, and motion value used anywhere in the
+ * app must come from here as a `var(--token)` reference — never a raw hex
+ * or pixel value in a component. Light values are the default; dark values
+ * apply both under the OS `prefers-color-scheme: dark` and under an
+ * explicit `data-theme="dark"` override, which always wins (see the two
+ * blocks below). A `data-theme="light"` override forces light even under a
+ * dark OS preference.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand / action */
+  --color-primary: #2a78d6;
+  --color-secondary: #4a3aa7;
+
+  /* Status (fixed meaning — never repurposed for identity/series) */
+  --color-success: #0ca30c;
+  --color-warning: #fab219;
+  --color-danger: #d03b3b;
+
+  /* Information — primary blue at reduced weight, not a status color */
+  --color-info-text: var(--color-primary);
+  --color-info-bg: #e8f1fb;
+
+  /* Neutral scale */
+  --color-bg-page: #f9f9f7;
+  --color-bg-surface: #fcfcfb;
+  --color-text-primary: #0b0b0b;
+  --color-text-secondary: #52514e;
+  --color-text-muted: #898781;
+  --color-border-hairline: #e1e0d9;
+  --color-border: rgba(11, 11, 11, 0.1);
+  --color-focus-ring: var(--color-primary);
+
+  /* Spacing — 8px grid, 4px half-step for tight contexts */
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-hero: 48px;
+  --font-size-h1: 32px;
+  --font-size-h2: 24px;
+  --font-size-h3: 18px;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+  --font-size-label: 12px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-body: 1.5;
+  --line-height-heading: 1.2;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Motion — subtle only, per docs/DESIGN_SYSTEM.md "Motion" */
+  --motion-duration: 180ms;
+  --motion-easing: ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme='light'])) {
+    color-scheme: dark;
+
+    --color-primary: #3987e5;
+    --color-secondary: #9085e9;
+
+    --color-success: #0ca30c;
+    --color-warning: #fab219;
+    --color-danger: #e66767;
+
+    --color-info-text: var(--color-primary);
+    --color-info-bg: rgba(57, 135, 229, 0.14);
+
+    --color-bg-page: #0d0d0d;
+    --color-bg-surface: #1a1a19;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #c3c2b7;
+    --color-text-muted: #898781;
+    --color-border-hairline: #2c2c2a;
+    --color-border: rgba(255, 255, 255, 0.1);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-primary: #3987e5;
+  --color-secondary: #9085e9;
+
+  --color-success: #0ca30c;
+  --color-warning: #fab219;
+  --color-danger: #e66767;
+
+  --color-info-text: var(--color-primary);
+  --color-info-bg: rgba(57, 135, 229, 0.14);
+
+  --color-bg-page: #0d0d0d;
+  --color-bg-surface: #1a1a19;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #c3c2b7;
+  --color-text-muted: #898781;
+  --color-border-hairline: #2c2c2a;
+  --color-border: rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,55 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-half);
+  padding: var(--space-half) var(--space-1);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  /* Label text always stays in standard ink, regardless of tone, so
+     contrast never depends on a status hue meeting AA on its own —
+     docs/DESIGN_SYSTEM.md "Accessibility: Contrast". The tone lives in
+     the background tint and the icon; the label text is the
+     unambiguous, always-legible layer. */
+  color: var(--color-text-primary);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Status color is never the only signal — the icon and the label text
+   (always rendered, see StatusChip.tsx) carry the meaning independently.
+   docs/DESIGN_SYSTEM.md "Accessibility: Color independence". */
+
+.success {
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+}
+.success .icon {
+  color: var(--color-success);
+}
+
+.warning {
+  background: color-mix(in srgb, var(--color-warning) 28%, transparent);
+}
+.warning .icon {
+  color: var(--color-warning);
+}
+
+.danger {
+  background: color-mix(in srgb, var(--color-danger) 14%, transparent);
+}
+.danger .icon {
+  color: var(--color-danger);
+}
+
+.info {
+  background: var(--color-info-bg);
+}
+.info .icon {
+  color: var(--color-info-text);
+}

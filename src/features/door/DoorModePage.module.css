@@ -1,0 +1,15 @@
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  text-align: center;
+  background: var(--color-bg-page);
+}
+
+.notice {
+  max-width: 320px;
+}
